@@ -1,0 +1,48 @@
+<div class="container mt-5">
+  <div class="card p-4 shadow-lg">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">Employee List</h3>
+      <button routerLink="/" class="btn-add-employee">
+        <i class="fas fa-plus"></i> Add Employee
+      </button>
+    </div>
+    <div class="search-container">
+    <input   [(ngModel)]="searchvalue" placeholder="Search by name, Email and department"  class="search-bar form-control" />
+    </div>
+   
+    <!-- <div class="input-group input-group-sm mb-3">
+  <span class="input-group-text" id="inputGroup-sizing-sm">Search</span>
+  <input type="text" class="form-control" [(ngModel)]="searchvalue" pl  aria-label="Sizing example input" aria-describedby="inputGroup-sizing-sm">
+</div> -->
+    <!-- Changed condition to show "No employees found" when either the original array is empty 
+         OR when search results are empty -->
+    <div *ngIf="(employees | employeeSearch:searchvalue).length > 0" class="row">
+      <div class="col-md-6 mb-3" *ngFor="let employee of employees | employeeSearch:searchvalue ; let i = index">
+        <div class="employee-card p-3">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="employee-name">{{employee.name}}</h5>
+            <span class="badge bg-primary">{{i + 1}}</span>
+          </div>
+          <div class="employee-details">
+            <p><i class="fas fa-phone"></i> <strong>Phone:</strong> {{employee.phone}}</p>
+            <p><i class="fas fa-envelope"></i> <strong>Email:</strong> {{employee.email}}</p>
+            <p><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong> {{employee.address}}</p>
+            <p><i class="fas fa-building"></i> <strong>Department:</strong> {{employee.department}}</p>
+          </div>
+          <div class="card-actions mt-3">
+            <button class="btn-update" (click)="updateEmployee(i)">
+              <i class="fas fa-edit"></i> Update
+            </button>
+            <button class="btn-delete" (click)="deleteEmployee(i)">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Changed condition to show message when filtered results are empty -->
+    <div *ngIf="(employees | employeeSearch:searchvalue).length === 0" class="text-center">
+      <p>No employees found.</p>
+    </div>
+  </div>
+</div>
